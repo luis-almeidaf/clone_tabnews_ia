@@ -44,24 +44,17 @@ async function getTabNewsStats() {
 
 function StatsSkeleton() {
   return (
-    <section
-      className="stats-section"
-      aria-label="Carregando estatísticas do TabNews"
-    >
-      <div className="stats-box stats-box--loading">
-        <div className="stats-header">
-          <span className="stats-label">
-            Total de conteúdos publicados no TabNews
-          </span>
-          <span className="api-badge">API ao vivo</span>
-        </div>
-        <div className="stats-value-container">
-          <span className="stats-skeleton-number" />
-          <span className="stats-unit">conteúdos indexados</span>
-        </div>
-        <div className="stats-footer">
-          <span className="stats-info">Consultando a API pública…</span>
-        </div>
+    <section className="stats stats--loading" aria-label="Carregando estatísticas">
+      <div className="stats-meta">
+        <span className="stats-label">Conteúdos publicados</span>
+        <span className="live-tag">Ao vivo</span>
+      </div>
+      <div className="stats-value">
+        <span className="stats-skeleton" />
+        <span className="stats-unit">conteúdos indexados</span>
+      </div>
+      <div className="stats-actions">
+        <span className="stats-info">Consultando a API pública…</span>
       </div>
     </section>
   );
@@ -76,35 +69,29 @@ async function TabNewsStats() {
       : null;
 
   return (
-    <section className="stats-section" aria-label="Estatísticas do TabNews">
-      <div className="stats-box">
-        <div className="stats-header">
-          <span className="stats-label">
-            Total de conteúdos publicados no TabNews
-          </span>
-          <span className="api-badge" title="Lido a cada requisição">
-            API ao vivo
-          </span>
-        </div>
+    <section className="stats" aria-label="Estatísticas do TabNews">
+      <div className="stats-meta">
+        <span className="stats-label">Conteúdos publicados</span>
+        <span className="live-tag" title="Lido a cada requisição">
+          Ao vivo
+        </span>
+      </div>
 
-        {totalContents !== null ? (
-          <div className="stats-value-container">
-            <span className="stats-number">{formattedTotal}</span>
-            <span className="stats-unit">conteúdos indexados</span>
-          </div>
-        ) : (
-          <div className="stats-error">
-            <span>{error}</span>
-          </div>
-        )}
-
-        <div className="stats-footer">
-          <span className="stats-info">
-            Dado lido diretamente na API pública a cada acesso{' '}
-            {fetchedAt ? `(última leitura às ${fetchedAt})` : null}.
-          </span>
-          <RefreshButton />
+      {totalContents !== null ? (
+        <div className="stats-value">
+          <span className="stats-number">{formattedTotal}</span>
+          <span className="stats-unit">conteúdos indexados</span>
         </div>
+      ) : (
+        <div className="stats-error">{error}</div>
+      )}
+
+      <div className="stats-actions">
+        <span className="stats-info">
+          Dado da API pública a cada acesso
+          {fetchedAt ? ` · ${fetchedAt}` : null}
+        </span>
+        <RefreshButton />
       </div>
     </section>
   );
@@ -112,7 +99,7 @@ async function TabNewsStats() {
 
 const externalLinkIcon = (
   <svg
-    className="external-icon"
+    className="cta-icon"
     width="18"
     height="18"
     viewBox="0 0 24 24"
@@ -131,50 +118,44 @@ const externalLinkIcon = (
 
 export default function Home() {
   return (
-    <main className="construction-container">
+    <main className="page">
+      <div className="page-atmosphere" aria-hidden="true" />
       <ConfettiCelebration />
 
-      <div className="construction-card">
-        <div className="status-badge-wrapper">
-          <span className="status-badge">
-            <span className="pulse-indicator"></span>
-            Em Construção
-          </span>
-        </div>
+      <div className="content">
+        <p className="status-row">
+          <span className="status-dot" aria-hidden="true" />
+          Em construção
+        </p>
 
-        <div className="brand-header">
-          <h1 className="brand-title">
-            Tab<span className="brand-accent">News</span>
-          </h1>
-        </div>
+        <h1 className="brand">
+          Tab<span className="brand-accent">News</span>
+        </h1>
 
-        <p className="main-phrase">
-          &ldquo;Estamos neste exato momento reconstruindo o TabNews, um lugar
-          na internet para quem trabalha com tecnologia e precisa consumir
-          conteúdos com valor concreto&rdquo;
+        <p className="lede">
+          <q>
+            Estamos neste exato momento reconstruindo o TabNews, um lugar na
+            internet para quem trabalha com tecnologia e precisa consumir
+            conteúdos com valor concreto
+          </q>
         </p>
 
         <Suspense fallback={<StatsSkeleton />}>
           <TabNewsStats />
         </Suspense>
 
-        <div className="action-container">
-          <a
-            href="https://www.tabnews.com.br"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="official-link-btn"
-          >
-            <span>Acessar o site oficial do TabNews</span>
-            {externalLinkIcon}
-          </a>
-        </div>
+        <a
+          href="https://www.tabnews.com.br"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cta"
+        >
+          <span>Acessar o TabNews oficial</span>
+          {externalLinkIcon}
+        </a>
 
-        <footer className="card-footer">
-          <p>
-            Clone TabNews &bull; Desenvolvido com Next.js &bull; Sincronização em
-            tempo real
-          </p>
+        <footer className="page-footer">
+          Clone TabNews · Next.js · sincronização em tempo real
         </footer>
       </div>
     </main>

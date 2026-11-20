@@ -1,17 +1,24 @@
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Fraunces, Source_Sans_3, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '800'],
-  variable: '--font-inter',
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body-face',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '600'],
-  variable: '--font-jetbrains',
+  weight: ['500', '600'],
+  variable: '--font-mono-face',
   display: 'swap',
 });
 
@@ -23,7 +30,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${fraunces.variable} ${sourceSans.variable} ${jetbrainsMono.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

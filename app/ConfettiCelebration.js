@@ -80,8 +80,9 @@ export default function ConfettiCelebration() {
       width={dimensions.width}
       height={dimensions.height}
       recycle={recycle}
-      numberOfPieces={120}
-      gravity={0.18}
+      numberOfPieces={80}
+      gravity={0.16}
+      colors={['#0f7a45', '#12151a', '#6b7380', '#e5f4eb', '#3d4654']}
       style={{
         position: 'fixed',
         top: 0,
