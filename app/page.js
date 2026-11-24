@@ -44,7 +44,10 @@ async function getTabNewsStats() {
 
 function StatsSkeleton() {
   return (
-    <section className="stats stats--loading" aria-label="Carregando estatísticas">
+    <section
+      className="stats stats--loading"
+      aria-label="Carregando estatísticas"
+    >
       <div className="stats-meta">
         <span className="stats-label">Conteúdos publicados</span>
         <span className="live-tag">Ao vivo</span>
