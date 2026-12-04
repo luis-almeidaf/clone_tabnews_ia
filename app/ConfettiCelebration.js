@@ -47,7 +47,6 @@ export default function ConfettiCelebration() {
         if (!cancelled) setRecycle(false);
       }, 4000);
 
-      // Tempo extra para as peças caírem antes de desmontar
       doneTimer = setTimeout(() => {
         if (!cancelled) setDone(true);
       }, 9000);
