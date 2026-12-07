@@ -128,7 +128,7 @@ export default function Home() {
       <div className="content">
         <p className="status-row">
           <span className="status-dot" aria-hidden="true" />
-          Em construção
+          Em manutenção
         </p>
 
         <h1 className="brand">
