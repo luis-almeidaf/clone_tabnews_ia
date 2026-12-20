@@ -19,8 +19,4 @@ describe('GET /api/v1/status', () => {
     expect(body.dependencies.database.max_connections).toBe(100);
     expect(body.dependencies.database.opened_connections).toBe(1);
   });
-
-  test('teste sem expect para validar regra do ESLint', async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
