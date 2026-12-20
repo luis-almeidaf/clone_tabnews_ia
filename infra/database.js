@@ -1,10 +1,64 @@
 import { Client } from 'pg';
 
-function getClientConfig() {
-  if (process.env.DATABASE_URL) {
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1', '[::1]'];
+
+function isLocalHost(host) {
+  return Boolean(host && LOCAL_HOSTS.includes(host.toLowerCase()));
+}
+
+function getSSLConfig(host, connectionString) {
+  if (process.env.POSTGRES_CA) {
     return {
-      connectionString: process.env.DATABASE_URL,
+      ca: process.env.POSTGRES_CA,
     };
+  }
+
+  if (process.env.POSTGRES_SSL === 'false') {
+    return false;
+  }
+
+  if (process.env.POSTGRES_SSL === 'true') {
+    return {
+      rejectUnauthorized: true,
+    };
+  }
+
+  if (connectionString) {
+    try {
+      const url = new URL(connectionString);
+      const sslMode = url.searchParams.get('sslmode');
+
+      if (sslMode === 'disable') {
+        return false;
+      }
+
+      if (sslMode === 'no-verify') {
+        return {
+          rejectUnauthorized: false,
+        };
+      }
+
+      if (sslMode) {
+        return undefined;
+      }
+
+      return isLocalHost(url.hostname) ? false : { rejectUnauthorized: true };
+    } catch {
+      return false;
+    }
+  }
+
+  return host && !isLocalHost(host) ? { rejectUnauthorized: true } : false;
+}
+
+function getClientConfig() {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+
+  if (databaseUrl) {
+    const ssl = getSSLConfig(undefined, databaseUrl);
+    return ssl === undefined
+      ? { connectionString: databaseUrl }
+      : { connectionString: databaseUrl, ssl };
   }
 
   return {
@@ -13,6 +67,7 @@ function getClientConfig() {
     user: process.env.POSTGRES_USER,
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
+    ssl: getSSLConfig(process.env.POSTGRES_HOST),
   };
 }
 
