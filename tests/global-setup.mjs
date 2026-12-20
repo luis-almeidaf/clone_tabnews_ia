@@ -1,6 +1,8 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import net from 'node:net';
+import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve('next/dist/bin/next');
@@ -109,6 +111,11 @@ async function waitForServer(baseUrl, child, stderrChunks) {
 }
 
 export async function setup({ provide }) {
+  const envFilePath = path.resolve(process.cwd(), '.env.development');
+  if (existsSync(envFilePath)) {
+    process.loadEnvFile(envFilePath);
+  }
+
   const port = await getAvailablePort();
   const baseUrl = `http://${HOST}:${port}`;
   const stderrChunks = [];
